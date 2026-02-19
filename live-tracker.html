@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Live Tracker - Safe Mobility Assistant</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="live-tracker.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="tracker-overlay">
+        <div class="top-badges">
+            <div class="badge crowd-badge" id="crowd-badge">
+                <span class="pulse-icon"></span>
+                Crowd Level: <span id="crowd-status">Scanning...</span>
+            </div>
+            <div class="badge time-badge" id="time-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span id="current-time">--:--</span>
+            </div>
+        </div>
+
+        <div class="side-controls">
+            <button class="control-btn" id="btn-share" title="Generate Share Link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                    <polyline points="16 6 12 2 8 6" />
+                    <line x1="12" y1="2" x2="12" y2="15" />
+                </svg>
+            </button>
+            <button class="control-btn" id="btn-recenter" title="Recenter Location">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="bottom-panel">
+            <div class="tracking-info">
+                <div class="status-indicator">
+                    <span class="live-dot"></span>
+                    Live Tracking Active
+                </div>
+                <div class="location-text" id="location-text">Detecting your location...</div>
+            </div>
+            <div class="actions">
+                <button class="btn-back" onclick="window.location.href='trip-details.html'">Back</button>
+                <button class="btn-sos" id="btn-sos-trigger">SOS Emergency</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHARE MODAL -->
+    <div id="share-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <h3>Share Your Live Location</h3>
+            <p>Send this link to family or friends for real-time tracking.</p>
+            <div class="share-box">
+                <input type="text" id="share-url" readonly value="">
+                <button id="btn-copy">Copy</button>
+            </div>
+            <button class="btn-close" id="btn-close-share">Dismiss</button>
+        </div>
+    </div>
+
+    <div id="tracker-map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="live-tracker.js"></script>
+</body>
+
+</html>
